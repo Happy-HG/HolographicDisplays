@@ -3,9 +3,8 @@ package com.gmail.filoghost.holographicdisplays.util;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Map;
-import java.util.logging.Level;
 
-import com.gmail.filoghost.holographicdisplays.HolographicDisplays;
+import com.happyhg.jdk25.hd.StackHelper;
 
 public class ReflectionUtils {
 
@@ -39,29 +38,12 @@ public class ReflectionUtils {
 	 * it doesn't generate the full stack trace.
 	 */
 	public static StackTraceElement getStackTraceElement(int index) {
+		// HappyHG jdk25.1: Throwable.getStackTraceElement(int) no longer exists on JDK 9+, the reflection below always failed on
+		// JDK 25 and getId() never returned its fake id. StackHelper (StackWalker, Java 9+) keeps the same frame numbering; when it cannot
+		// load (Java 8) or fails, null is returned as the original did on failure (without the one-time warning).
 		try {
-			if (getStackTraceElementMethod == null) {
-				getStackTraceElementMethod = Throwable.class.getDeclaredMethod("getStackTraceElement", int.class);
-				getStackTraceElementMethod.setAccessible(true);
-			}
-			if (getStackTraceDepthMethod == null) {
-				getStackTraceDepthMethod = Throwable.class.getDeclaredMethod("getStackTraceDepth");
-				getStackTraceDepthMethod.setAccessible(true);
-			}
-			
-			Throwable dummyThrowable = new Throwable();
-			int depth = (Integer) getStackTraceDepthMethod.invoke(dummyThrowable);
-			
-			if (index < depth) {
-				return (StackTraceElement) getStackTraceElementMethod.invoke(new Throwable(), index);
-			} else {
-				return null;
-			}
+			return StackHelper.element(index);
 		} catch (Throwable t) {
-			if (!stackTraceErrorPrinted) {
-				HolographicDisplays.getInstance().getLogger().log(Level.WARNING, "Unable to get a stacktrace element, please inform the developer. You will only see this error once to avoid spam.", t);
-				stackTraceErrorPrinted = true;
-			}
 			return null;
 		}
 	}

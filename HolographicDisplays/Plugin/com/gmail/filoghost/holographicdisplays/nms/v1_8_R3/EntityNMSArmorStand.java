@@ -113,7 +113,8 @@ public class EntityNMSArmorStand extends EntityArmorStand implements NMSArmorSta
 	@Override
 	public int getId() {
 		StackTraceElement element = ReflectionUtils.getStackTraceElement(2);
-		if (element != null && element.getFileName() != null && element.getFileName().equals("EntityTrackerEntry.java") && element.getLineNumber() > 137 && element.getLineNumber() < 147) {
+		if (element != null && element.getFileName() != null && element.getFileName().equals("EntityTrackerEntry.java") && element.getLineNumber() > 145 && element.getLineNumber() < 152) {
+			// HappyHG jdk25.1: PandaSpigot 1.8.8-1afa565 EntityTrackerEntry lines 146/148/151 (Spigot: 137 < line < 147 = 141/143/146); teleport 161 stays outside
 			// Then this method is being called when creating a new packet, we return a fake ID!
 			return -1;
 		}
