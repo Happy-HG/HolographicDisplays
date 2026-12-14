@@ -1,3 +1,4 @@
+// Added by Happy-HG, 2026, for the Happy-HG fork of HolographicDisplays (GPL-3.0, see LICENSE.txt).
 package com.happyhg.jdk25.hd;
 
 import com.comphenix.protocol.utility.MinecraftReflection;

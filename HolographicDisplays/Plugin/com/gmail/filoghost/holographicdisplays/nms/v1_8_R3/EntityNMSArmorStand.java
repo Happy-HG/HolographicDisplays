@@ -1,3 +1,4 @@
+// Modified by Happy-HG, 2026: getId() line window for PandaSpigot 1.8.8 EntityTrackerEntry.
 package com.gmail.filoghost.holographicdisplays.nms.v1_8_R3;
 
 import net.minecraft.server.v1_8_R3.AxisAlignedBB;

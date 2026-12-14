@@ -1,3 +1,4 @@
+// Modified by Happy-HG, 2026: 1.8 data watchers via WatcherHelper (ProtocolLib 5.x), Short air ticks.
 package com.gmail.filoghost.holographicdisplays.bridge.protocollib.current;
 
 import java.util.List;

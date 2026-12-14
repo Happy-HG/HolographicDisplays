@@ -1,3 +1,4 @@
+// Modified by Happy-HG, 2026: getStackTraceElement uses StackWalker (Java 9+) via com.happyhg.jdk25.hd.StackHelper.
 package com.gmail.filoghost.holographicdisplays.util;
 
 import java.lang.reflect.Field;
