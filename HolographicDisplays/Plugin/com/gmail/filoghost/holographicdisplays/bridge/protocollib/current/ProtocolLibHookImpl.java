@@ -41,6 +41,8 @@ import com.google.common.base.Optional;
  * 
  * These versions are only used from 1.8, there is no need to handle 1.7 entities.
  */
+import com.happyhg.jdk25.hd.WatcherHelper;
+
 public class ProtocolLibHookImpl implements ProtocolLibHook {
 	
 	private NMSManager nmsManager;
@@ -263,7 +265,7 @@ public class ProtocolLibHookImpl implements ProtocolLibHook {
 						sendVehicleAttachPacket(player, itemLine.getNmsVehicle().getIdNMS(), itemLine.getNmsItem().getIdNMS());
 						
 						WrapperPlayServerEntityMetadata itemDataPacket = new WrapperPlayServerEntityMetadata();
-						WrappedDataWatcher dataWatcher = new WrappedDataWatcher();
+						WrappedDataWatcher dataWatcher = WatcherHelper.newWatcher(); // HappyHG datawatcher.1: ProtocolLib 5.4.0 no-arg constructor fails on 1.8
 						
 						if (MinecraftVersion.isGreaterEqualThan(MinecraftVersion.v1_9)) {
 							Object itemStackObject = MinecraftVersion.isGreaterEqualThan(MinecraftVersion.v1_11) ? itemLine.getNmsItem().getRawItemStack() : Optional.of(itemLine.getNmsItem().getRawItemStack());
@@ -272,7 +274,7 @@ public class ProtocolLibHookImpl implements ProtocolLibHook {
 							dataWatcher.setObject(new WrappedDataWatcherObject(0, byteSerializer), (byte) 0);
 						} else {
 							dataWatcher.setObject(itemstackMetadataWatcherIndex, itemLine.getNmsItem().getRawItemStack());
-							dataWatcher.setObject(1, 300);
+							dataWatcher.setObject(1, (short) 300); // HappyHG datawatcher.1: vanilla 1.8 air ticks are a Short (ViaVersion 1.8->1.9 rewriter)
 							dataWatcher.setObject(0, (byte) 0);
 						}
 
@@ -309,7 +311,7 @@ public class ProtocolLibHookImpl implements ProtocolLibHook {
 			spawnPacket.sendPacket(receiver);
 			
 			WrapperPlayServerEntityMetadata dataPacket = new WrapperPlayServerEntityMetadata();
-			WrappedDataWatcher dataWatcher = new WrappedDataWatcher();
+			WrappedDataWatcher dataWatcher = WatcherHelper.newWatcher(); // HappyHG datawatcher.1: ProtocolLib 5.4.0 no-arg constructor fails on 1.8
 			
 			dataWatcher.setObject(new WrappedDataWatcherObject(0, byteSerializer), (byte) 0x20); // Entity status
 
